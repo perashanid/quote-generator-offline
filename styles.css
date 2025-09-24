@@ -1,0 +1,546 @@
+body {
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+}
+
+/* Dark Mode - Starry Night */
+.starry-night {
+    background: 
+        radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Static stars background for dark mode */
+.starry-night::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 160px 30px, #ddd, transparent),
+        radial-gradient(1px 1px at 200px 90px, #fff, transparent),
+        radial-gradient(2px 2px at 240px 50px, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 280px 10px, #eee, transparent),
+        radial-gradient(1px 1px at 320px 70px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(2px 2px at 360px 40px, #fff, transparent);
+    background-repeat: repeat;
+    background-size: 400px 200px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* Moon in dark mode */
+.starry-night::after {
+    content: '';
+    position: absolute;
+    top: 12%;
+    right: 18%;
+    width: 100px;
+    height: 100px;
+    background: 
+        radial-gradient(circle at 30% 30%, #f8f8ff 0%, #e6e6fa 40%, #d3d3d3 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 30px rgba(248, 248, 255, 0.6),
+        0 0 60px rgba(248, 248, 255, 0.3),
+        0 0 90px rgba(248, 248, 255, 0.1),
+        inset -10px -10px 0 rgba(200, 200, 200, 0.3);
+    animation: moonGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes moonGlow {
+    0% { 
+        box-shadow: 
+            0 0 30px rgba(248, 248, 255, 0.6),
+            0 0 60px rgba(248, 248, 255, 0.3),
+            0 0 90px rgba(248, 248, 255, 0.1),
+            inset -10px -10px 0 rgba(200, 200, 200, 0.3);
+        transform: scale(1);
+    }
+    100% { 
+        box-shadow: 
+            0 0 40px rgba(248, 248, 255, 0.8),
+            0 0 80px rgba(248, 248, 255, 0.4),
+            0 0 120px rgba(248, 248, 255, 0.2),
+            inset -10px -10px 0 rgba(200, 200, 200, 0.4);
+        transform: scale(1.05);
+    }
+}
+
+/* Light Mode - Sunny Sky */
+.sunny-day {
+    background: 
+        linear-gradient(180deg, #87CEEB 0%, #98D8E8 30%, #F0F8FF 70%, #FFFACD 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Sun in light mode */
+.sunny-day::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    right: 15%;
+    width: 120px;
+    height: 120px;
+    background: 
+        radial-gradient(circle, #FFD700 0%, #FFA500 70%, #FF8C00 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 50px rgba(255, 215, 0, 0.8),
+        0 0 100px rgba(255, 215, 0, 0.4),
+        0 0 150px rgba(255, 215, 0, 0.2);
+    animation: sunGlow 6s ease-in-out infinite alternate;
+}
+
+/* Sun rays */
+.sunny-day::after {
+    content: '';
+    position: absolute;
+    top: 10%;
+    right: 15%;
+    width: 120px;
+    height: 120px;
+    background: 
+        conic-gradient(from 0deg, transparent 0deg, rgba(255, 215, 0, 0.3) 10deg, transparent 20deg,
+                      transparent 30deg, rgba(255, 215, 0, 0.3) 40deg, transparent 50deg,
+                      transparent 60deg, rgba(255, 215, 0, 0.3) 70deg, transparent 80deg,
+                      transparent 90deg, rgba(255, 215, 0, 0.3) 100deg, transparent 110deg,
+                      transparent 120deg, rgba(255, 215, 0, 0.3) 130deg, transparent 140deg,
+                      transparent 150deg, rgba(255, 215, 0, 0.3) 160deg, transparent 170deg,
+                      transparent 180deg, rgba(255, 215, 0, 0.3) 190deg, transparent 200deg,
+                      transparent 210deg, rgba(255, 215, 0, 0.3) 220deg, transparent 230deg,
+                      transparent 240deg, rgba(255, 215, 0, 0.3) 250deg, transparent 260deg,
+                      transparent 270deg, rgba(255, 215, 0, 0.3) 280deg, transparent 290deg,
+                      transparent 300deg, rgba(255, 215, 0, 0.3) 310deg, transparent 320deg,
+                      transparent 330deg, rgba(255, 215, 0, 0.3) 340deg, transparent 350deg);
+    border-radius: 50%;
+    animation: sunRotate 20s linear infinite;
+    transform: scale(2);
+}
+
+@keyframes sunGlow {
+    0% { 
+        box-shadow: 
+            0 0 50px rgba(255, 215, 0, 0.8),
+            0 0 100px rgba(255, 215, 0, 0.4),
+            0 0 150px rgba(255, 215, 0, 0.2);
+    }
+    100% { 
+        box-shadow: 
+            0 0 70px rgba(255, 215, 0, 1),
+            0 0 120px rgba(255, 215, 0, 0.6),
+            0 0 180px rgba(255, 215, 0, 0.3);
+    }
+}
+
+@keyframes sunRotate {
+    0% { transform: scale(2) rotate(0deg); }
+    100% { transform: scale(2) rotate(360deg); }
+}
+
+/* Floating clouds for light mode */
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+    opacity: 0.7;
+}
+
+.cloud::before,
+.cloud::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+}
+
+.cloud-1 {
+    width: 80px;
+    height: 30px;
+    top: 20%;
+    left: 10%;
+    animation: cloudFloat1 25s ease-in-out infinite;
+}
+
+.cloud-1::before {
+    width: 50px;
+    height: 50px;
+    top: -25px;
+    left: 10px;
+}
+
+.cloud-1::after {
+    width: 60px;
+    height: 40px;
+    top: -15px;
+    right: 10px;
+}
+
+.cloud-2 {
+    width: 60px;
+    height: 25px;
+    top: 35%;
+    left: 70%;
+    animation: cloudFloat2 30s ease-in-out infinite;
+}
+
+.cloud-2::before {
+    width: 40px;
+    height: 40px;
+    top: -20px;
+    left: 8px;
+}
+
+.cloud-2::after {
+    width: 50px;
+    height: 35px;
+    top: -12px;
+    right: 8px;
+}
+
+.cloud-3 {
+    width: 70px;
+    height: 28px;
+    top: 60%;
+    left: 20%;
+    animation: cloudFloat3 35s ease-in-out infinite;
+}
+
+.cloud-3::before {
+    width: 45px;
+    height: 45px;
+    top: -22px;
+    left: 12px;
+}
+
+.cloud-3::after {
+    width: 55px;
+    height: 38px;
+    top: -15px;
+    right: 12px;
+}
+
+@keyframes cloudFloat1 {
+    0%, 100% { transform: translateX(0px) translateY(0px); }
+    25% { transform: translateX(20px) translateY(-10px); }
+    50% { transform: translateX(-10px) translateY(5px); }
+    75% { transform: translateX(15px) translateY(-5px); }
+}
+
+@keyframes cloudFloat2 {
+    0%, 100% { transform: translateX(0px) translateY(0px); }
+    33% { transform: translateX(-25px) translateY(8px); }
+    66% { transform: translateX(10px) translateY(-12px); }
+}
+
+@keyframes cloudFloat3 {
+    0%, 100% { transform: translateX(0px) translateY(0px); }
+    20% { transform: translateX(15px) translateY(-8px); }
+    40% { transform: translateX(-20px) translateY(10px); }
+    60% { transform: translateX(25px) translateY(-5px); }
+    80% { transform: translateX(-10px) translateY(8px); }
+}
+
+/* Moon element for dark mode */
+.moon {
+    position: absolute;
+    top: 12%;
+    right: 18%;
+    width: 100px;
+    height: 100px;
+    background: 
+        radial-gradient(circle at 30% 30%, #f8f8ff 0%, #e6e6fa 40%, #d3d3d3 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 30px rgba(248, 248, 255, 0.6),
+        0 0 60px rgba(248, 248, 255, 0.3),
+        0 0 90px rgba(248, 248, 255, 0.1),
+        inset -10px -10px 0 rgba(200, 200, 200, 0.3);
+    animation: moonGlow 8s ease-in-out infinite alternate;
+}
+
+/* Moon craters */
+.moon::before {
+    content: '';
+    position: absolute;
+    top: 25%;
+    left: 40%;
+    width: 12px;
+    height: 12px;
+    background: rgba(180, 180, 180, 0.4);
+    border-radius: 50%;
+    box-shadow: 
+        15px 20px 0 -2px rgba(180, 180, 180, 0.3),
+        -8px 15px 0 -4px rgba(180, 180, 180, 0.2),
+        20px -5px 0 -3px rgba(180, 180, 180, 0.25);
+}
+
+/* Moon phases effect */
+.moon::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(135deg, transparent 0%, transparent 45%, rgba(0, 0, 0, 0.1) 50%, transparent 55%, transparent 100%);
+    border-radius: 50%;
+}
+
+/* Twinkling stars for dark mode */
+.twinkling-star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.8);
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.twinkling-star:nth-child(1) {
+    left: 10%;
+    top: 15%;
+    animation-delay: 0s;
+    animation-duration: 2.5s;
+}
+
+.twinkling-star:nth-child(2) {
+    left: 25%;
+    top: 25%;
+    animation-delay: 0.8s;
+    animation-duration: 3s;
+}
+
+.twinkling-star:nth-child(3) {
+    left: 40%;
+    top: 10%;
+    animation-delay: 1.5s;
+    animation-duration: 2.2s;
+}
+
+.twinkling-star:nth-child(4) {
+    left: 60%;
+    top: 30%;
+    animation-delay: 0.3s;
+    animation-duration: 2.8s;
+}
+
+.twinkling-star:nth-child(5) {
+    left: 75%;
+    top: 20%;
+    animation-delay: 2s;
+    animation-duration: 2.4s;
+}
+
+.twinkling-star:nth-child(6) {
+    left: 85%;
+    top: 35%;
+    animation-delay: 1.2s;
+    animation-duration: 3.2s;
+}
+
+.twinkling-star:nth-child(7) {
+    left: 15%;
+    top: 45%;
+    animation-delay: 0.6s;
+    animation-duration: 2.7s;
+}
+
+.twinkling-star:nth-child(8) {
+    left: 30%;
+    top: 55%;
+    animation-delay: 1.8s;
+    animation-duration: 2.3s;
+}
+
+.twinkling-star:nth-child(9) {
+    left: 50%;
+    top: 60%;
+    animation-delay: 0.4s;
+    animation-duration: 2.9s;
+}
+
+.twinkling-star:nth-child(10) {
+    left: 70%;
+    top: 50%;
+    animation-delay: 1.4s;
+    animation-duration: 2.6s;
+}
+
+.twinkling-star:nth-child(11) {
+    left: 90%;
+    top: 65%;
+    animation-delay: 0.9s;
+    animation-duration: 3.1s;
+}
+
+.twinkling-star:nth-child(12) {
+    left: 20%;
+    top: 75%;
+    animation-delay: 2.2s;
+    animation-duration: 2.1s;
+}
+
+/* Glass cards */
+.glass-card-dark {
+    background: rgba(15, 25, 40, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 
+        0 25px 45px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-card-light {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 
+        0 25px 45px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Quote container */
+.quote-container {
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Text styling */
+.text-glow-dark {
+    color: #ffffff;
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.8),
+        0 0 20px rgba(255, 255, 255, 0.4),
+        0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.text-glow-light {
+    color: #1f2937;
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.9),
+        0 0 20px rgba(255, 255, 255, 0.7);
+}
+
+.author-dark {
+    color: #d1d5db;
+}
+
+.author-light {
+    color: #374151;
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Next button styles */
+.next-button-dark {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 8px 20px rgba(79, 70, 229, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.next-button-dark:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    box-shadow:
+        0 12px 30px rgba(79, 70, 229, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.next-button-light {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #ffffff;
+    border: 1px solid rgba(79, 70, 229, 0.3);
+    box-shadow:
+        0 8px 20px rgba(79, 70, 229, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.next-button-light:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    box-shadow:
+        0 12px 30px rgba(79, 70, 229, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.next-button-dark:active,
+.next-button-light:active {
+    transform: translateY(0);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 10px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 20px;
+}
+
+.theme-toggle-dark {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    backdrop-filter: blur(10px);
+}
+
+.theme-toggle-light {
+    background: rgba(255, 255, 255, 0.8);
+    color: #1f2937;
+    backdrop-filter: blur(10px);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}

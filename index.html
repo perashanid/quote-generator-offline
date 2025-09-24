@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Viewer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body id="main-body" class="starry-night min-h-screen flex items-center justify-center p-4">
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle theme-toggle-dark" title="Toggle theme">
+        🌙
+    </button>
+
+    <!-- Background Effects -->
+    <div id="background-effects" class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="twinkling-star"></div>
+        <div class="twinkling-star"></div>
+        <div class="twinkling-star"></div>
+        <div class="twinkling-star"></div>
+        <div class="twinkling-star"></div>
+        <div class="twinkling-star"></div>
+        <div class="twinkling-star"></div>
+        <div class="twinkling-star"></div>
+        <div class="twinkling-star"></div>
+        <div class="twinkling-star"></div>
+        <div class="twinkling-star"></div>
+        <div class="twinkling-star"></div>
+    </div>
+
+    <div id="quote-card" class="glass-card-dark rounded-3xl p-8 md:p-12 text-center max-w-2xl mx-auto relative z-10 fade-in">
+        <!-- Quote Display -->
+        <div class="quote-container mb-8">
+            <blockquote id="quote-text" class="text-xl md:text-3xl font-light leading-relaxed mb-6 text-glow-dark">
+                Inspiring thoughts await...
+            </blockquote>
+            <cite id="quote-author" class="text-sm md:text-lg author-dark opacity-90 font-medium tracking-wide">
+                <!-- Author will appear here -->
+            </cite>
+        </div>
+
+        <!-- Next Button -->
+        <div id="next-section" class="next-section">
+            <button id="next-button" class="next-button-dark px-8 py-3 rounded-full font-semibold text-lg tracking-wide fade-in">
+                Next Quote
+            </button>
+        </div>
+    </div>
+
+    <!-- Configuration Script (for easy integration) -->
+    <script>
+        // Configuration options for easy integration
+        window.QuoteViewerConfig = {
+            // Quote change interval in milliseconds
+            quoteInterval: 3000,
+            
+            // Default theme ('dark' or 'light')
+            defaultTheme: 'dark',
+            
+            // Show theme toggle button
+            showThemeToggle: true,
+            
+            // Custom callback when action completes
+            onComplete: null,
+            
+            // Custom quotes (optional - will use quotes.json if not provided)
+            customQuotes: null
+        };
+    </script>
+    <script src="quote-viewer.js"></script>
+</body>
+
+</html>
